@@ -1,0 +1,28 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Centurion assets</title>
+<style>body{background:#1c1a18;color:#d8ccbe;font:14px system-ui,sans-serif;margin:1.5em}h2{margin:1.5em 0 .5em}
+.g{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end}figure{margin:0}canvas{image-rendering:pixelated;background:repeating-conic-gradient(#333 0 25%,#292929 0 50%) 0 0/12px 12px;display:block}
+figcaption{font-size:12px;opacity:.75}[hidden]{display:none!important}</style></head><body>
+<h1>Centurion assets</h1><canvas id="screen" hidden></canvas>
+<div id="pick" hidden>Choose the game's zip or files: <input id="file" type="file" multiple> <span id="err"></span></div><div id="out"></div>
+<script src="src/formats.js"></script><script src="src/screen.js"></script><script src="src/ui.js"></script><script src="src/main.js"></script>
+<script>
+Centurion.acquire().then(d => {
+  const pal = new Uint8Array(768); pal.set(d.arc.CENT.read('CMAP.BIN'));
+  const draw = (w, h, px, mask, name, box) => {
+    const f = document.createElement('figure'), c = document.createElement('canvas'), z = w > 160 ? 1 : 2; c.width = w; c.height = h; c.style.width = w * z + 'px';
+    const x = c.getContext('2d'), im = x.createImageData(w, h);
+    for (let i = 0; i < w * h; i++) { for (let k = 0; k < 3; k++) im.data[i * 4 + k] = pal[px[i] * 3 + k] * 255 / 63; im.data[i * 4 + 3] = mask && !mask[i] ? 0 : 255; }
+    x.putImageData(im, 0, 0); const t = document.createElement('figcaption'); t.textContent = name; f.append(c, t); box.append(f);
+  };
+  const section = t => { const h = document.createElement('h2'), g = document.createElement('div'); h.textContent = t; g.className = 'g'; out.append(h, g); return g; };
+  for (const a of Object.values(d.arc)) {
+    const pics = section(a.name);
+    for (const [n, e] of a.entries) if (e.flags & 0x40) { const i = d.expand(a.image(n)); draw(i.w, i.h, i.px, null, n, pics); }
+      else if (n === 'WORLD.LZW' || n === 'GALLEYS.LZW') draw(320, 200, a.read(n), null, n, pics);
+    for (const n of a.entries.keys()) if (/HDR\.LZW$/.test(n)) {
+      const g = section(a.name + ' / ' + n.slice(0, -7));
+      a.sheet(n.slice(0, -7)).forEach((h, k) => { const i = d.expand(h); draw(i.w, i.h, i.px, i.mask, k, g); });
+    }
+  }
+});
+</script></body></html>

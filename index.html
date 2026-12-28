@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Centurion</title>
+<style>
+html,body{margin:0;height:100%;background:#000;color:#c9b9a8;font:16px/1.5 system-ui,sans-serif}
+body{display:grid;place-items:center}
+/* 320x200 shown at 4:3, as on a VGA monitor */
+#screen{height:min(100vh,75vw);aspect-ratio:4/3;image-rendering:pixelated;cursor:none;touch-action:none}
+#pick{max-width:34em;padding:2em}#err{color:#e88}[hidden]{display:none!important}
+</style></head><body>
+<canvas id="screen" width="320" height="200" hidden></canvas>
+<div id="pick" hidden><h1>Centurion</h1>
+<p>This is only an engine. Choose your own copy of the DOS game: the zip, or all of its files at once. Drag and drop works too.</p>
+<input id="file" type="file" multiple><p id="err"></p></div>
+<script src="src/formats.js"></script><script src="src/screen.js"></script><script src="src/ui.js"></script><script src="src/sound.js"></script>
+<script src="src/intro.js"></script><script src="src/game.js"></script><script src="src/orders.js"></script><script src="src/diplomacy.js"></script><script src="src/battle.js"></script><script src="src/naval.js"></script><script src="src/gladiators.js"></script><script src="src/races.js"></script><script src="src/main.js"></script>
+<script>Centurion.start().catch(e => { document.body.textContent = e.stack; throw e; });</script>
+</body></html>

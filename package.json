@@ -1,0 +1,23 @@
+{
+  "name": "centurion-js",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Reconstruction of Centurion: Defender of Rome for the browser and for a native SDL window; needs the original game files",
+  "scripts": {
+    "start": "node server.js",
+    "sdl": "node src/sdl.js",
+    "test": "node tools/sdl-smoke.js",
+    "exe": "node tools/build-exe.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@kmamal/sdl": "^0.11.13"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "postject": "^1.0.0-alpha.6",
+    "tar": "^8.2.3"
+  }
+}

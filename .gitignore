@@ -1,0 +1,5 @@
+node_modules/
+build/
+dist/
+gamedata/*
+!gamedata/README.txt
